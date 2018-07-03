@@ -18,9 +18,9 @@ TCP 三次握手就好比两个人在街上隔着50米看见了对方，但是�
 
 syn_sent: syn package has been sent
 syn_rcvd: syn package has been received
-TCP 数据传输
+**TCP 数据传输**
 TCP 数据传输就是两个人隔空对话，差了一点距离，所以需要对方反复确认听见了自己的话。
-
+![图片3](https://mmbiz.qpic.cn/mmbiz_gif/bGribGtYC3mJebROaNfpaTGxauaAjuwU4iaKYGwQudgjaSpnw3mkl4MapuxeHI7UwibROoWnDvrfjFa2HQdHUjKWw/640?wx_fmt=gif&wxfrom=5&wx_lazy=1)
 
 
 张三喊了一句话(data)，李四听见了之后要向张三回复自己听见了(ack)。
@@ -31,7 +31,7 @@ TCP 数据传输就是两个人隔空对话，差了一点距离，所以需要�
 
 既然会重传，李四就有可能同一句话听见了两次，这就是「去重」。「重传」和「去重」工作操作系统的网络内核模块都已经帮我们处理好了，用户层是不用关心的。
 
-
+![4](https://mmbiz.qpic.cn/mmbiz_gif/bGribGtYC3mJebROaNfpaTGxauaAjuwU4Y1NDpMzlBvxGuylksMBvMHWLlficSqZbkoF7WvBxQdB0AGBibSAvOaLA/640?wx_fmt=gif&wxfrom=5&wx_lazy=1)
 
 张三可以向李四喊话，同样李四也可以向张三喊话，因为tcp链接是「双工的」，双方都可以主动发起数据传输。不过无论是哪方喊话，都需要收到对方的确认才能认为对方收到了自己的喊话。
 
@@ -39,12 +39,12 @@ TCP 数据传输就是两个人隔空对话，差了一点距离，所以需要�
 
 网络环境的数据交互同人类之间的对话还要复杂一些，它存在数据包乱序的现象。同一个来源发出来的不同数据包在「网际路由」上可能会走过不同的路径，最终达到同一个地方时，顺序就不一样了。操作系统的网络内核模块会负责对数据包进行排序，到用户层时顺序就已经完全一致了。
 
-TCP 四次挥手
+**TCP 四次挥手**
 TCP断开链接的过程和建立链接的过程比较类似，只不过中间的两部并不总是会合成一步走，所以它分成了4个动作，张三挥手(fin)——李四伤感地微笑(ack)——李四挥手(fin)——张三伤感地微笑(ack)。
-
+![5](https://mmbiz.qpic.cn/mmbiz_gif/bGribGtYC3mJebROaNfpaTGxauaAjuwU4HUXPOHvlVnyEk7pyrWicosheXtjic2mjqvG8Y3VgpASuj7XQrOvKkHfg/640?wx_fmt=gif&wxfrom=5&wx_lazy=1)
 
 之所以中间的两个动作没有合并，是因为tcp存在「半关闭」状态，也就是单向关闭。张三已经挥了手，可是人还没有走，只是不再说话，但是耳朵还是可以继续听，李四呢继续喊话。等待李四累了，也不再说话了，超张三挥了挥手，张三伤感地微笑了一下，才彻底结束了。
-
+![8](https://mmbiz.qpic.cn/mmbiz_gif/bGribGtYC3mJebROaNfpaTGxauaAjuwU48bR46gzNlsZXicxq8ZW4RrZJznhnwYibpiasgMQUcibmqVfYgdq1WHggUA/640?wx_fmt=gif&wxfrom=5&wx_lazy=1)
 
 上面有一个非常特殊的状态time_wait，它是主动关闭的一方在回复完对方的挥手后进入的一个长期状态，这个状态标准的持续时间是4分钟，4分钟后才会进入到closed状态，释放套接字资源。不过在具体实现上这个时间是可以调整的。
 
