@@ -10,7 +10,7 @@ TCP 三次握手就好比两个人在街上隔着50米看见了对方，但是�
 
 于是两人加快步伐，走到了一起，相互拥抱。
 
-
+![图片2](https://mmbiz.qpic.cn/mmbiz_gif/bGribGtYC3mJebROaNfpaTGxauaAjuwU4NMictk5alQyl0PHEZxzmCF1QRfYb9I2PicCocEh1O9gmJjhAdwqEILcA/640?wx_fmt=gif&wxfrom=5&wx_lazy=1)
 
 我们看到这个过程中一共是四个动作，张三招手--李四点头微笑--李四招手--张三点头微笑。其中李四连续进行了2个动作，先是点头微笑(回复对方)，然后再次招手(寻求确认)，实际上可以将这两个动作合一，招手的同时点头和微笑(syn+ack)。于是四个动作就简化成了三个动作，张三招手--李四点头微笑并招手--张三点头微笑。这就是三次握手的本质，中间的一次动作是两个动作的合并。
 
